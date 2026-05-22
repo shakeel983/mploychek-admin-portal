@@ -1,59 +1,128 @@
-# MploychekAdminPortal
+# Mploychek Admin Portal
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+## Project Overview
 
-## Development server
+Mploychek Admin Portal is a standalone Angular internship assignment that delivers a modern dark-themed admin experience. It includes a professional login flow, role-based access for Admin and General User accounts, a responsive dashboard, and a functional user management admin panel.
 
-To start a local development server, run:
+## Features Implemented
+
+- Responsive admin dashboard with modern cards, charts-style summaries, recent activity, and records table
+- Angular Material powered UI with dark enterprise theme
+- Standalone Angular architecture with route-based lazy rendering
+- Auth flow with login, localStorage session persistence, and logout
+- Role-based route protection and access control
+- Admin-only access to the admin panel
+- CRUD user management with create, edit, delete, and view functionality
+- Search/filtering for user records
+- Confirmation dialogs for destructive actions
+- Snackbar notifications for user feedback
+- Async API simulation using RxJS `delay()` to emulate backend latency
+- Tailwind-style utility spacing for responsive layout
+
+## Tech Stack
+
+- Angular 21
+- Angular Material
+- RxJS
+- Tailwind CSS utility classes
+- TypeScript
+
+## Architecture
+
+This project uses Angular standalone component architecture. Each page and dialog is implemented as a self-contained standalone component, minimizing module dependency complexity and improving clarity.
+
+## Authentication & Role-Based Access
+
+- `Admin` role can access both `/dashboard` and `/admin-panel`
+- `General User` can access `/dashboard` only
+- Unauthenticated users are redirected to `/login`
+- Already logged-in users are redirected away from `/login`
+- Session state is stored in `localStorage`
+
+## CRUD Functionality
+
+The admin panel includes:
+
+- Create User
+- Edit User
+- Delete User
+- View Users
+- Search and filter by username, role, email, or status
+- Role badges and status badges for clearer visual state
+
+## Async API Simulation
+
+Backend-style latency is simulated using RxJS streams and `delay()`. This enables loading spinners and async state handling throughout the dashboard and admin panel.
+
+## Angular Material Usage
+
+The UI uses Angular Material components for:
+
+- Toolbar and layout
+- Cards and list items
+- Tables and badges
+- Dialog forms
+- Buttons and icons
+- Progress spinners
+- Snackbars
+
+## Responsive UI
+
+The app is fully responsive and designed to work on desktop and smaller screens. The dashboard uses a two-column layout that adapts to mobile, while the admin panel remains accessible with scroll and responsive controls.
+
+## Folder Structure Overview
+
+- `src/app/pages/login/` - Login page component and template
+- `src/app/pages/dashboard/` - Dashboard page component, layout, and styles
+- `src/app/pages/admin-panel/` - Admin panel page, CRUD dialogs, and styles
+- `src/app/services/` - Auth and data service logic
+- `src/app/guards/` - Route guard for authentication and role access
+- `src/app/app.routes.ts` - Application route definitions
+- `src/app/app.config.ts` - Standalone router provider configuration
+
+## Installation
 
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run Commands
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Start the development server:
 
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Build the production bundle:
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
-
-To build the project run:
+Run unit tests:
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Demo Credentials
 
-## Running unit tests
+### Admin
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- username: `admin`
+- password: `admin123`
 
-```bash
-ng test
-```
+### General User
 
-## Running end-to-end tests
+- username: `user`
+- password: `user123`
 
-For end-to-end (e2e) testing, run:
+## Future Improvements
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Integrate a real backend API for authentication and user persistence
+- Add pagination and sorting for the admin table
+- Add charts and analytics widgets to the dashboard
+- Improve mobile sidebar behavior and navigation state
+- Add unit and integration tests for core flows
+- Add a refresh token / session expiration flow

@@ -1,0 +1,121 @@
+<div class="dashboard-shell bg-slate-950 text-slate-100 min-h-screen">
+  <mat-toolbar class="topbar" color="primary">
+    <div class="toolbar-start">
+      <span class="brand">mploychek</span>
+      <span class="brand-tag">Admin Portal</span>
+    </div>
+    <div class="toolbar-actions">
+      <span class="user-badge" *ngIf="user">{{ user.username }} • {{ user.role }}</span>
+      <button mat-icon-button aria-label="Logout" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <div class="dashboard-grid">
+    <aside class="sidebar bg-slate-900 border border-slate-800">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Navigation</div>
+        <p class="sidebar-subtitle">Quick access links</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a routerLink="/dashboard" class="sidebar-link">Dashboard</a>
+        <a *ngIf="user?.role === 'Admin'" routerLink="/admin-panel" class="sidebar-link">Admin Panel</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Welcome back</p>
+          <h1>Admin overview</h1>
+          <p class="page-description">Professional dashboard metrics and activity for your organization.</p>
+          <p class="role-note" *ngIf="user?.role !== 'Admin'">You have limited portal access. Admin controls are hidden for your role.</p>
+        </div>
+        <div class="action-pill">Live metrics</div>
+      </div>
+
+      <div *ngIf="loading" class="loading-state">
+        <mat-progress-spinner diameter="45" mode="indeterminate"></mat-progress-spinner>
+        <span>Loading dashboard...</span>
+      </div>
+
+      <div *ngIf="!loading" class="dashboard-content space-y-6">
+        <section class="stats-grid">
+          <mat-card class="stat-card">
+            <div class="stat-title">Total Users</div>
+            <div class="stat-value">{{ stats?.totalUsers }}</div>
+          </mat-card>
+          <mat-card class="stat-card">
+            <div class="stat-title">Active Users</div>
+            <div class="stat-value">{{ stats?.activeUsers }}</div>
+          </mat-card>
+          <mat-card class="stat-card">
+            <div class="stat-title">Admin Users</div>
+            <div class="stat-value">{{ stats?.adminUsers }}</div>
+          </mat-card>
+          <mat-card class="stat-card">
+            <div class="stat-title">General Users</div>
+            <div class="stat-value">{{ stats?.generalUsers }}</div>
+          </mat-card>
+        </section>
+
+        <section class="dashboard-panels">
+          <mat-card class="records-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent user records</h2>
+                <p>Latest user data across the portal.</p>
+              </div>
+              <span class="badge">Updated now</span>
+            </div>
+
+            <div class="records-table-wrapper">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let record of records | slice:0:6">
+                    <td>
+                      <div class="record-title">{{ record.fullName }}</div>
+                      <div class="record-subtitle">{{ record.email }}</div>
+                    </td>
+                    <td><span class="badge-pill">{{ record.role }}</span></td>
+                    <td><span class="status-pill" [class.active]="record.status==='Active'" [class.inactive]="record.status==='Inactive'">{{ record.status }}</span></td>
+                    <td>{{ record.createdAt }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </mat-card>
+
+          <mat-card class="activity-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent activity</h2>
+                <p>Latest operational events and audit signals.</p>
+              </div>
+            </div>
+
+            <mat-list>
+              <mat-list-item *ngFor="let activity of recentActivity" class="activity-item">
+                <div class="activity-badge" [ngClass]="activity.type">{{ activity.type }}</div>
+                <div class="activity-body">
+                  <div class="activity-title">{{ activity.title }}</div>
+                  <div class="activity-detail">{{ activity.detail }}</div>
+                </div>
+                <div class="activity-time">{{ activity.time }}</div>
+              </mat-list-item>
+            </mat-list>
+          </mat-card>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>

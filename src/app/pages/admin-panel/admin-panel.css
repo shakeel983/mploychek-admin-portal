@@ -1,0 +1,146 @@
+.admin-shell {
+  min-height: 100vh;
+}
+
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 1.5rem;
+  background: #020617;
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.admin-brand {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.toolbar-note {
+  color: #94a3b8;
+}
+
+.admin-card {
+  border-radius: 1.5rem;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 1.5rem;
+}
+
+.admin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-card-header h2 {
+  margin: 0;
+}
+
+.admin-card-header p {
+  margin: 0.5rem 0 0;
+  color: #94a3b8;
+}
+
+.search-field {
+  width: min(420px, 100%);
+}
+
+.admin-loading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  min-height: 220px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 760px;
+}
+
+.mat-header-row {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.mat-cell,
+.mat-header-cell {
+  padding: 1rem 1rem;
+}
+
+.actions-header {
+  text-align: center;
+}
+
+.action-cell {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.role-badge,
+.status-badge {
+  display: inline-flex;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.role-admin {
+  color: #a5f3fc;
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.role-user {
+  color: #f5d26d;
+  background: rgba(250, 204, 21, 0.14);
+}
+
+.status-active {
+  color: #bbf7d0;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.status-inactive {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.snackbar-dark {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+@media (max-width: 900px) {
+  .admin-card {
+    padding: 1rem;
+  }
+
+  .admin-card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+
+  .admin-table {
+    min-width: 100%;
+  }
+}
